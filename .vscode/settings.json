@@ -1,0 +1,113 @@
+{
+    "workbench.colorCustomizations": {
+        "activityBar.background": "#0F3046",
+        "titleBar.activeBackground": "#164462",
+        "titleBar.activeForeground": "#F6FAFD",
+        "titleBar.inactiveBackground": "#0F3046",
+        "titleBar.inactiveForeground": "#F6FAFD",
+        "statusBar.background": "#0F3046",
+        "statusBar.foreground": "#F6FAFD",
+        "statusBar.debuggingBackground": "#0F3046",
+        "statusBar.debuggingForeground": "#F6FAFD",
+        "statusBar.noFolderBackground": "#0F3046",
+        "statusBar.noFolderForeground": "#F6FAFD"
+    },
+
+    // Theme & UI
+    "workbench.preferredLightColorTheme": "Light+",
+    "workbench.preferredDarkColorTheme": "Dark+",
+    "workbench.navigationControl.enabled": false,
+    "editor.fontSize": 12,
+    "editor.lineHeight": 20,
+    "editor.rulers": [120],
+    "editor.minimap.enabled": false,
+    "editor.hover.delay": 400,
+    "editor.inlayHints.enabled": "off",
+    "editor.guides.indentation": false,
+    "editor.guides.bracketPairs": true,
+    "output.smartScroll.enabled": false,
+
+    // Claude Code
+    // "claudeCode.preferredLocation": "panel",
+    // "claudeCode.selectedModel": "opus",
+    // "claudeCode.initialPermissionMode": "bypassPermissions",
+
+    // Terminal
+    "terminal.integrated.fontSize": 13,
+    // "terminal.integrated.inheritEnv": false,
+
+    // Files
+    "files.autoSave": "afterDelay",
+    "files.trimTrailingWhitespace": true,
+
+    // Red Hat / Telemetry
+    "redhat.telemetry.enabled": false,
+
+    // Python
+    "[python]": {
+        // "editor.defaultFormatter": "charliermarsh.ruff"
+        // "editor.formatOnSave": true,
+    },
+
+    // C++
+    "C_Cpp.intelliSenseEngine": "disabled",
+    "[cpp]": {
+        "editor.stickyScroll.defaultModel": "outlineModel",
+        "editor.defaultFormatter": "llvm-vs-code-extensions.vscode-clangd",
+        "editor.formatOnType": true,
+        "editor.formatOnSave": true
+    },
+
+    // Clangd
+    // "clangd.path": "/opt/homebrew/opt/llvm/bin/clangd",
+    "clangd.serverCompletionRanking": true,
+    "clangd.arguments": [
+        "--header-insertion=never",
+        // "--compile-commands-dir=${command:cmake.buildDirectory}"
+    ],
+
+    // CMake
+    // "cmake.useCMakePresets": "always",
+    // "cmake.configureOnOpen": true,
+    "cmake.configureOnOpen": false,
+    "cmake.configureArgs": [
+        "-DCMAKE_EXPORT_COMPILE_COMMANDS=ON",
+        // "-DPCB_BENCHMARK=ON"
+        // "-DCMAKE_CXX_FLAGS=-fsanitize=address -g -O1",
+        // "-DCMAKE_EXE_LINKER_FLAGS=-fsanitize=address"
+    ],
+    "cmake.pinnedCommands": [
+        "workbench.action.tasks.configureTaskRunner",
+        "workbench.action.tasks.runTask",
+        "cmake.install",
+        // "cmake.test",
+        "cmake.ctest"
+    ],
+    // "cmake.showConfigureWithDebuggerNotification": false,
+
+    // Diff editor
+    "diffEditor.ignoreTrimWhitespace": false,
+
+    // Git / GitLens
+    "gitlens.defaultDateLocale": null,
+    "githubPullRequests.pullBranch": "never",
+    "gitlens.hovers.enabled": false,
+    "gitlens.graph.minimap.enabled": false,
+    "gitlens.graph.avatars": false,
+    "gitlens.blame.avatars": false,
+    "git.confirmSync": false,
+    "git.openRepositoryInParentFolders": "never",
+    "git.replaceTagsWhenPull": true,
+    "githubPullRequests.createOnPublishBranch": "never",
+
+    // "[github-actions-workflow]": {
+    //     "editor.defaultFormatter": "redhat.vscode-yaml"
+    // },
+    "githubPullRequests.queries": [
+
+        {
+            "label": "Copilot on My Behalf",
+            "query": "repo:${owner}/${repository} is:open author:copilot involves:${user}"
+        },
+    ]
+}

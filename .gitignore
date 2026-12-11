@@ -1,0 +1,7 @@
+# Local CUDA builds and profiler output
+/environment/smoke_test
+/experiments/a2_2_compilation/compilation
+*.cubin
+*.ptx
+*.nsys-rep
+/environment/smoke_systems.sqlite
