@@ -1,6 +1,13 @@
-# Local CUDA builds and profiler output
-/environment/smoke_test
-/experiments/a2_2_compilation/compilation
+# In-place builds use extensionless filenames. Keep directories and dotted files visible.
+/experiments/**/*
+!/experiments/**/
+!/experiments/**/*.*
+/environment/**/*
+!/environment/**/
+!/environment/**/*.*
+
+# Default compiler output, CUDA artifacts and profiler output
+a.out
 *.cubin
 *.ptx
 *.nsys-rep
