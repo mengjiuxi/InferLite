@@ -12,3 +12,6 @@ a.out
 *.ptx
 *.nsys-rep
 /environment/smoke_systems.sqlite
+
+# Local VS Code settings
+/.vscode/settings.json
