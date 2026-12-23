@@ -1,4 +1,4 @@
-from statistics import mean
+from statistics import mean, median, stdev
 
 import torch
 from torch import nn
@@ -101,8 +101,9 @@ def benchmark() -> None:
     warmup, blocks, calls = 30, 9, 100
     print(f"\n{torch.cuda.get_device_name()} | PyTorch {torch.__version__} | FP32")
     print(f"{warmup} warm-ups per mode and batch, {blocks} timed blocks of {calls} forwards")
-    print("| Batch | Mode | Extra live MiB | Extra peak MiB | Latency µs |")
-    print("| --- | --- | ---: | ---: | ---: |")
+    print("Each sample is CUDA-event elapsed time per forward, including any GPU idle gaps.")
+    print("| Batch | Mode | Extra live MiB | Extra peak MiB | Mean µs | Median µs | Sample SD µs |")
+    print("| --- | --- | ---: | ---: | ---: | ---: | ---: |")
     for batch in (1, 256):
         x = torch.randn(batch, 1024, device="cuda", dtype=torch.float32)
         with torch.enable_grad():
@@ -129,7 +130,11 @@ def benchmark() -> None:
                     samples[name].append(latency_us(model, x, calls))
         for name, _ in MODES:
             live, peak = memory[name]
-            print(f"| {batch} | {name} | {live:.4f} | {peak:.4f} | {mean(samples[name]):.2f} |")
+            times = samples[name]
+            print(
+                f"| {batch} | {name} | {live:.4f} | {peak:.4f} | "
+                f"{mean(times):.2f} | {median(times):.2f} | {stdev(times):.2f} |"
+            )
 
 
 if __name__ == "__main__":
