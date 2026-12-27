@@ -15,11 +15,21 @@ def scaled_dot_product_attention(
         q: torch.Tensor,
         k: torch.Tensor,
         v: torch.Tensor,
+        is_causal: bool = False,
 ) -> torch.Tensor:
-    # @ treat the last two dims as the data
+    # @ treat the last two dims as data
     k_transposed = k.transpose(-2, -1)
     scores = (q @ k_transposed) / math.sqrt(k.shape[-1])
+    future_mask = None
+    if is_causal:
+        future_mask = torch.triu(
+            torch.ones(scores.shape[-2:], dtype=torch.bool, device=scores.device),
+            diagonal=1,
+        )
+        scores = scores.masked_fill(future_mask, float("-inf"))
     weights = scores.softmax(dim=-1)
+    if future_mask is not None:
+        assert (weights.masked_select(future_mask) == 0).all(), "Future tokens received attention"
     output = weights @ v
     assert (weights >= 0).all(), "Attention weights must be non-negative"
     row_sums = weights.sum(dim=-1)
