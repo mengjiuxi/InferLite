@@ -20,7 +20,7 @@ def main() -> None:
         )
 
     q, k, v = project(x)
-    output = scaled_dot_product_attention(q, k, v, is_causal=True)
+    output = scaled_dot_product_attention(q, k, v, is_causal=True, debug=True)
     reference = F.scaled_dot_product_attention(q, k, v, dropout_p=0.0, is_causal=True)
     torch.testing.assert_close(output, reference, rtol=1e-5, atol=1e-6)
     print(f"CUDA FP32 manual vs reference max error = {(output - reference).abs().max().item():.3g}")
@@ -28,7 +28,7 @@ def main() -> None:
     prefix_len = 4
     changed_x = x.clone()
     changed_x[:, prefix_len:] = torch.randn_like(x[:, prefix_len:])
-    changed_output = scaled_dot_product_attention(*project(changed_x), is_causal=True)
+    changed_output = scaled_dot_product_attention(*project(changed_x), is_causal=True, debug=True)
     # Output layout is [batch, head, token, feature].
     torch.testing.assert_close(
         changed_output[:, :, :prefix_len], output[:, :, :prefix_len], rtol=1e-5, atol=1e-6

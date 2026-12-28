@@ -16,6 +16,8 @@ def scaled_dot_product_attention(
         k: torch.Tensor,
         v: torch.Tensor,
         is_causal: bool = False,
+        *,
+        debug: bool = False,
 ) -> torch.Tensor:
     # @ treat the last two dims as data
     k_transposed = k.transpose(-2, -1)
@@ -28,25 +30,26 @@ def scaled_dot_product_attention(
         )
         scores = scores.masked_fill(future_mask, float("-inf"))
     weights = scores.softmax(dim=-1)
-    if future_mask is not None:
-        assert (weights.masked_select(future_mask) == 0).all(), "Future tokens received attention"
     output = weights @ v
-    assert (weights >= 0).all(), "Attention weights must be non-negative"
-    row_sums = weights.sum(dim=-1)
-    torch.testing.assert_close(row_sums, torch.ones_like(row_sums), rtol=1e-5, atol=1e-6)
-    batch_shape = torch.broadcast_shapes(q.shape[:-2], k.shape[:-2], v.shape[:-2])
-    assert output.shape == (*batch_shape, q.shape[-2], v.shape[-1])
-    print_stats(
-        q=q, k=k, v=v, k_transposed=k_transposed,
-        scores=scores, weights=weights, output=output,
-    )
+    if debug:
+        if future_mask is not None:
+            assert (weights.masked_select(future_mask) == 0).all(), "Future tokens received attention"
+        assert (weights >= 0).all(), "Attention weights must be non-negative"
+        row_sums = weights.sum(dim=-1)
+        torch.testing.assert_close(row_sums, torch.ones_like(row_sums), rtol=1e-5, atol=1e-6)
+        batch_shape = torch.broadcast_shapes(q.shape[:-2], k.shape[:-2], v.shape[:-2])
+        assert output.shape == (*batch_shape, q.shape[-2], v.shape[-1])
+        print_stats(
+            q=q, k=k, v=v, k_transposed=k_transposed,
+            scores=scores, weights=weights, output=output,
+        )
     return output
 
 
 def check_against_reference(
     q: torch.Tensor, k: torch.Tensor, v: torch.Tensor
 ) -> torch.Tensor:
-    output = scaled_dot_product_attention(q, k, v)
+    output = scaled_dot_product_attention(q, k, v, debug=True)
     reference = F.scaled_dot_product_attention(
         q.unsqueeze(1),
         k.unsqueeze(1),

@@ -28,7 +28,7 @@ def main() -> None:
     k = split_heads(k_chunk, num_heads, "K")
     v = split_heads(v_chunk, num_heads, "V")
 
-    output = scaled_dot_product_attention(q, k, v)
+    output = scaled_dot_product_attention(q, k, v, debug=True)
     reference = F.scaled_dot_product_attention(q, k, v, dropout_p=0.0, is_causal=False)
     torch.testing.assert_close(output, reference, rtol=1e-5, atol=1e-6)
     print(f"Manual vs reference max absolute error = {(output - reference).abs().max().item():.3g}")
